@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRAUD SHIELD 360</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+body {
+  background: linear-gradient(180deg, #f0f9ff, #ffffff);
+  color: #0f172a;
+}
+header {
+  background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+  padding: 90px 20px;
+  text-align: center;
+  border-bottom: 1px solid #bae6fd;
+}
+header h1 {
+  font-size: 3.5rem;
+  color: #0284c7;
+}
+header p { max-width: 780px; margin: 20px auto; font-size: 1.15rem; color: #334155; }
+nav {
+  position: sticky; top: 0; background: #ffffffee; backdrop-filter: blur(10px);
+  padding: 15px; display: flex; justify-content: center; gap: 25px; z-index: 10;
+  border-bottom: 1px solid #bae6fd;
+}
+nav a { color: #0284c7; text-decoration: none; font-weight: 600; }
+nav a:hover { color: #0369a1; }
+section { padding: 80px 20px; max-width: 1200px; margin: auto; }
+h2 { text-align: center; margin-bottom: 40px; color: #0284c7; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.card {
+  background: #ffffff;
+  padding: 34px;
+  border-radius: 18px;
+  border: 1px solid #e0f2fe;
+  box-shadow: 0 12px 30px rgba(2,132,199,0.15);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.card:hover { transform: translateY(-10px); box-shadow: 0 25px 55px rgba(2,132,199,0.3); }
+.card h3 { color: #0369a1; margin-bottom: 12px; }
+.card p { color: #475569; }
+.scanner input, .scanner textarea {
+  width: 100%; padding: 14px; margin-top: 12px;
+  border-radius: 12px; border: 1px solid #bae6fd;
+  background: #f0f9ff; color: #0f172a;
+}
+.scanner button {
+  width: 100%; margin-top: 14px; padding: 14px;
+  border-radius: 14px; border: none;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #ffffff; font-weight: 600; cursor: pointer;
+}
+.map {
+  height: 380px; border-radius: 18px; overflow: hidden;
+  border: 1px solid #bae6fd;
+  box-shadow: 0 12px 30px rgba(2,132,199,0.15);
+}
+footer {
+  background: #f0f9ff; padding: 35px; text-align: center;
+  font-size: 0.9rem; color: #475569; border-top: 1px solid #bae6fd;
+}
+.badge { background: #0284c7; padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; color: #ffffff; }
+a.link { color: #0284c7; text-decoration: underline; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>FRAUD SHIELD 360</h1>
+  <p>An AI-powered unified cybercrime protection platform to detect, prevent, and report UPI frauds, scam calls, fake links, ATM skimming, and digital payment threats.</p>
+</header>
+
+<nav>
+  <a href="#problems">Problems</a>
+  <a href="#solutions">Solutions</a>
+  <a href="#scanner">AI Scanner</a>
+  <a href="#community">Community Alerts</a>
+  <a href="#report">Report Fraud</a>
+</nav>
+
+<section id="problems">
+  <h2>User Problems</h2>
+  <p style="text-align:center; margin-bottom:25px">Explore how modern digital fraud affects users. <a class="link" href="#solutions">See how we solve it →</a></p>
+  <div class="grid">
+    <div class="card">Can't identify fake calls, SMS, or links</div>
+    <div class="card">Unaware of ATM skimming or tampering</div>
+    <div class="card">No centralized fraud warning platform</div>
+    <div class="card">Fear of unauthorized UPI & booking app misuse</div>
+    <div class="card">Difficult fraud complaint process</div>
+    <div class="card">Lack of awareness about latest scam trends</div>
+  </div>
+  <p style="text-align:center; margin-top:30px">Learn more: <a class="link" href="https://www.cybercrime.gov.in" target="_blank">Indian Cyber Crime Portal</a></p>
+</section>
+
+<section id="solutions">
+  <h2>Our Solutions (Internal & External Integration)</h2>
+  <p style="text-align:center; margin-bottom:25px">Each solution links internally with our AI tools and externally with trusted authorities.</p>
+  <div class="grid">
+    <div class="card"><h3>AI Call & SMS Scanner</h3><p>Internal AI engine + <a class="link" href="#scanner">live scanner</a></p></div>
+    <div class="card"><h3>Fake Link & Website Detector</h3><p>Checks phishing + <a class="link" href="https://www.cert-in.org.in" target="_blank">CERT-In advisories</a></p></div>
+    <div class="card"><h3>ATM Skimmer Detection</h3><p>Camera-based AI + bank compliance alerts</p></div>
+    <div class="card"><h3>Behavioral Biometric Lock</h3><p>Internal user behavior profiling</p></div>
+    <div class="card"><h3>UPI Verification Overlay</h3><p>Linked with RBI safe payment guidelines</p></div>
+    <div class="card"><h3>Fraud News & Alerts</h3><p>Auto-feed from verified cyber news sources</p></div>
+  </div>
+</section>
+
+<section id="scanner" class="scanner">
+  <h2>AI Call & SMS Fraud Analysis</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>SMS / Link Scanner</h3>
+      <textarea placeholder="Paste SMS or suspicious link..."></textarea>
+      <button onclick="scanSMS()">Analyze SMS</button>
+      <p id="smsResult"></p>
+    </div>
+    <div class="card">
+      <h3>Call Risk Analysis</h3>
+      <input type="text" placeholder="Enter incoming call number" />
+      <button onclick="scanCall()">Analyze Call</button>
+      <p id="callResult"></p>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <h2>ATM Skimmer Detection (Camera-Based AI)</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>ATM Camera Scan</h3>
+      <p>AI analyzes ATM camera feed to detect overlays, fake keypads & skimmers.</p>
+      <button onclick="alert('Camera AI Scan Initiated (Demo)')">Start Camera Scan</button>
+    </div>
+    <div class="card">
+      <h3>Fraud Location Map</h3>
+      <div class="map">
+        <iframe width="100%" height="100%" frameborder="0" style="border:0"
+          src="https://www.google.com/maps?q=india&z=5&output=embed" allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <h2>UPI Security & Fraud Reporting</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>UPI Payment Protection</h3>
+      <p>RBI-linked payment verification with Two-Factor Authentication (OTP + Device Check).</p>
+      <button onclick="alert('Redirecting to RBI-secured UPI flow')">Verify UPI Payment</button>
+    </div>
+    <div class="card">
+      <h3>Instant Fraud Report</h3>
+      <p>Send analyzed fraud report directly to registered authority number.</p>
+      <button onclick="sendReport()">Send Report</button>
+      <p style="font-size:0.85rem;margin-top:10px">Report sent to: <strong>9928645065</strong></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 FRAUD SHIELD 360 | AI for Financial Safety</p>
+</footer>
+
+<script>
+function scanSMS() {
+  document.getElementById('smsResult').innerHTML = '<span class="badge">High Risk</span> Phishing keywords & fake link detected.';
+}
+function scanCall() {
+  document.getElementById('callResult').innerHTML = '<span class="badge">Suspicious</span> Caller linked to reported scam patterns.';
+}
+function sendReport() {
+  alert('Fraud report successfully sent to 9928645065 (Demo Simulation)');
+}
+</script>
+
+</body>
+</html>
